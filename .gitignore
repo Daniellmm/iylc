@@ -17,3 +17,10 @@ build/
 # macOS / editor files
 .DS_Store
 .vscode/
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# Original merch photos as supplied (large, with spaces and # in their names). The site uses the
+# optimised copies in frontend/public/images/merch/iylc/. Keep the originals locally, out of git.
+frontend/public/images/merch/Items/

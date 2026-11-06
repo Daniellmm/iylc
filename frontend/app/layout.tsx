@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { iylc } from '../components/iylc/iylc-data';
 
 export const metadata: Metadata = {
-  title: 'Jan Conf 2027 | International Ministers & Leadership Conference',
-  description: 'A six-day gathering for ministry, leadership, and the next generation.',
+  // Shown in browser tabs, search results and WhatsApp link previews.
+  title: `IYLC ${iylc.year}: ${iylc.theme} | ${iylc.name}`,
+  description: `${iylc.dateLabel}, Ibadan. ${iylc.audience}`,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
