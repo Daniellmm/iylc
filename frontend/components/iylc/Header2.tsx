@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Mark, PillLink, focusRing, pressable, scrollToTop } from './ConferenceAtoms2';
+import { IylcMark, PillLink, focusRing, pressable, scrollToTop } from './ConferenceAtoms2';
 import CartButton from './shop/CartButton';
 import { useCart } from './shop/shop-store';
 
@@ -10,7 +10,7 @@ const navLinks = [
   ['About', '#about'],
   ['Speakers', '#speakers'],
   ['Schedule', '#schedule'],
-  ['Shop', '/shop'],
+  ['Shop', 'https://miv-reg-portal.vercel.app/shop'],
 ] as const;
 
 // The topmost page element at a point, skipping the header itself (so a sheet wins over the section it covers).
@@ -102,12 +102,12 @@ export default function Header2({ page = 'home' }: { page?: 'home' | 'shop' }) {
       <div className="container-shell relative flex h-[4.5rem] items-center justify-between gap-3 sm:h-20">
         {isHome ? (
           <a href="#top" data-home-link onClick={scrollToTop} className={`flex items-center gap-3 rounded-full ${focusRing}`} aria-label="IYLC 2027 home">
-            <Mark />
+            <IylcMark />
             <span className="font-display text-xl font-bold uppercase leading-none tracking-wide">IYLC <span className="text-coral">2027</span></span>
           </a>
         ) : (
           <Link href="/" data-home-link className={`flex items-center gap-3 rounded-full ${focusRing}`} aria-label="IYLC 2027 home">
-            <Mark />
+            <IylcMark />
             <span className="font-display text-xl font-bold uppercase leading-none tracking-wide">IYLC <span className="text-coral">2027</span></span>
           </Link>
         )}

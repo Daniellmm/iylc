@@ -76,7 +76,7 @@ export default function HeroSection2() {
 
       {/* Two calm rows: the promise and one photo, then the wordmark and how to come.
           Phones read it in the order that matters: promise, wordmark, how to come, photo. */}
-      <div data-recede className="container-shell grid grid-cols-1 gap-y-12 mb-6 pb-16 pt-32 sm:gap-y-14 sm:pb-20 sm:pt-36 lg:min-h-[100svh] lg:grid-cols-12 lg:content-between lg:gap-x-8 lg:gap-y-10 lg:pb-16 lg:pt-36">
+      <div data-recede className="container-shell grid grid-cols-1 gap-y-12 mb-6 pb-16 pt-32 sm:gap-y-14 sm:pb-20 sm:pt-36 lg:min-h-[100svh] lg:grid-cols-12 lg:content-between lg:gap-x-8 lg:gap-y-5 lg:pb-16 lg:pt-28">
         <div className="lg:col-span-6 lg:row-start-1 lg:self-center">
           <div ref={taglinesRef} className="space-y-3 font-display text-[clamp(1.6rem,6.5vw,2.25rem)] font-semibold uppercase leading-[1.02] lg:space-y-4 lg:text-[clamp(1.75rem,2.6vw,2.5rem)]">
             {heroTaglines.map((line, index) => <p key={line} className={`transition-colors duration-700 ${index === activeLine ? 'text-cream' : 'text-sky/40'}`}>{line}</p>)}
@@ -100,7 +100,7 @@ export default function HeroSection2() {
 
         <h1 className="order-1 lg:order-none lg:col-span-8 lg:row-start-2 lg:self-end">
           {/* The conference's full name, so "IYLC" is never left unexplained: as prominent as the theme beneath it. */}
-          <span className="block max-w-[22ch] text-balance font-display text-[clamp(1.6rem,6.5vw,2.75rem)] font-bold uppercase leading-[.95] tracking-[0.005em] text-coral">{iylc.name} {iylc.year}</span>
+          <span className="block max-w-[82ch] text-balance font-display  text-[35px] font-bold uppercase leading-[.95] tracking-[0.005em] text-coral">{iylc.name} {iylc.year}</span>
           <span className="sr-only">{iylc.theme}</span>
           <span className="mt-4 block text-[31vw] text-cream lg:mt-5 lg:text-[clamp(5.5rem,17vw,16rem)]"><DrawnWordmark /></span>
         </h1>

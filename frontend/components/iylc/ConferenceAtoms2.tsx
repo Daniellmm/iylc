@@ -20,7 +20,12 @@ export function scrollToTop(event: MouseEvent<HTMLAnchorElement>) {
   if (!event.currentTarget.matches('[data-home-link]')) document.querySelector<HTMLElement>('[data-home-link]')?.focus({ preventScroll: true });
 }
 
-// The Men of Issachar Vision logo. Decorative: it always sits beside the name it stands for.
+// The IYLC flame, from the official logo (public/images/brand). Decorative: it always sits beside "IYLC 2027".
+export function IylcMark({ className = 'h-9' }: { className?: string }) {
+  return <img src="/images/brand/iylc-mark.webp" alt="" width={234} height={192} className={`w-auto shrink-0 ${className}`} />;
+}
+
+// The Men of Issachar Vision logo, for the organiser. Decorative: it always sits beside the ministry's name.
 export function Mark() {
   return <img src="/images/miv-logo.png" alt="" className="h-9 w-9 shrink-0 rounded-full object-contain" />;
 }

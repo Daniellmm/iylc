@@ -49,9 +49,9 @@ export default function ScheduleSection2() {
         </dl>
 
         <div className="mt-12 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:mt-16">
-          <a href="/iylc-2027.ics" className={`inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-black [@media(hover:hover)]:hover:bg-white/85 ${pressable} ${focusRing}`}><CalendarIcon />Add to calendar<span className="sr-only">(downloads a calendar file)</span></a>
+          <a href={googleCalendarUrl} className={`inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-black [@media(hover:hover)]:hover:bg-white/85 ${pressable} ${focusRing}`}><CalendarIcon />Add to calendar<span className="sr-only">(downloads a calendar file)</span></a>
           <a href={iylc.mapsUrl} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-sm font-semibold text-white [@media(hover:hover)]:hover:border-white/50 ${pressable} ${focusRing}`}>Get directions<ArrowIcon className="h-4 w-4" /><span className="sr-only">(opens Google Maps in a new tab)</span></a>
-          <a href={googleCalendarUrl} target="_blank" rel="noopener noreferrer" className={`self-center rounded-full px-3 py-2 text-sm font-semibold text-white/70 underline decoration-white/30 underline-offset-4 [@media(hover:hover)]:hover:text-white sm:ml-2 ${focusRing}`}>or add to Google Calendar<span className="sr-only">(opens in a new tab)</span></a>
+          {/* <a href="/iylc-2027.ics" target="_blank" rel="noopener noreferrer" className={`self-center rounded-full px-3 py-2 text-sm font-semibold text-white/70 underline decoration-white/30 underline-offset-4 [@media(hover:hover)]:hover:text-white sm:ml-2 ${focusRing}`}>or add to Google Calendar<span className="sr-only">(opens in a new tab)</span></a> */}
         </div>
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd) }} />

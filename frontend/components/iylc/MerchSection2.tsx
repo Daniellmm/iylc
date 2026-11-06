@@ -57,7 +57,7 @@ export default function MerchSection2() {
           <li data-header-theme="dark" className="lg:col-span-2">
             <div className="flex h-full min-h-[14rem] flex-col justify-between gap-8 rounded-[1.5rem] bg-ink p-6 text-white sm:p-8">
               <p className="max-w-lg text-balance font-display text-3xl font-bold uppercase leading-[.95] sm:text-4xl">{merch.pickup}</p>
-              <PillLink href="/shop" className="self-start">Visit the shop</PillLink>
+              <PillLink href="https://miv-reg-portal.vercel.app/shop" className="self-start">Visit the shop</PillLink>
             </div>
           </li>
         </ul>
