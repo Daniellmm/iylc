@@ -93,3 +93,32 @@ textarea {
   40% { transform: scale(1.35); }
   100% { transform: scale(1); }
 }
+
+/* About photo columns (components/iylc/AboutSection2.tsx). Where supported, scroll-driven animations move the
+   columns on the compositor, exactly in step with native scrolling, phones included. The frame is the timeline:
+   from the moment it enters the bottom of the screen until it leaves the top. --travel is measured by script. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .about-photos { view-timeline: --about-photos block; }
+    .about-photos [data-column='rise'] { animation: about-rise linear both; animation-timeline: --about-photos; }
+    .about-photos [data-column='sink'] { animation: about-sink linear both; animation-timeline: --about-photos; }
+    .about-photos [data-column] img { animation: about-drift linear both; animation-timeline: --about-photos; }
+  }
+}
+
+@keyframes about-rise {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, calc(var(--travel, 0px) * -1), 0); }
+}
+
+@keyframes about-sink {
+  from { transform: translate3d(0, calc(var(--travel, 0px) * -1), 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+/* Each photo drifts a little against its column. scale(1.1) stays in the keyframes: the animation replaces the
+   image's own transform, and the zoom leaves room for the drift. */
+@keyframes about-drift {
+  from { transform: translate3d(0, -5%, 0) scale(1.1); }
+  to { transform: translate3d(0, 5%, 0) scale(1.1); }
+}

@@ -9,35 +9,51 @@ import { about } from './iylc-data';
 const tileShapes = [['aspect-[4/5]', 'aspect-square'], ['aspect-square', 'aspect-[4/5]']];
 
 // Two columns of photos in a window. As the page scrolls, the left column rises and the right one sinks,
-// both tied 1:1 to the scroll, and each photo drifts slightly inside its tile for depth. The motion only
-// happens while the visitor is scrolling, so it stays under their control. Reduced motion: still photos.
+// and each photo drifts slightly inside its tile for depth. The motion only happens while the visitor is
+// scrolling, so it stays under their control. Reduced motion: still photos.
+//
+// Where the browser supports scroll-driven animations (Chrome, Edge, Android, Safari 26+), CSS runs the motion
+// on the compositor, in step with native scrolling: see .about-photos in globals.css. Script-driven motion
+// lagged behind the finger on phones, because touch scrolling runs off the main thread. Other browsers get the
+// GSAP version, without the per-photo drift on touch screens, and smoothed slightly so it can't judder.
 function PhotoColumns({ className = '' }: { className?: string }) {
   const frameRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
     const frame = frameRef.current;
     if (!frame) return;
-    const mm = gsap.matchMedia();
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const [rising, sinking] = gsap.utils.toArray<HTMLElement>('[data-column]', frame);
-      // How far a column can travel and still fill the window from top to bottom.
-      const travel = (column: HTMLElement) => Math.max(column.offsetHeight - frame.clientHeight, 0);
-      const scroll = { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true };
-      gsap.fromTo(rising, { y: 0 }, { y: () => -travel(rising), ease: 'none', scrollTrigger: scroll });
-      gsap.fromTo(sinking, { y: () => -travel(sinking) }, { y: 0, ease: 'none', scrollTrigger: scroll });
-      gsap.utils.toArray<HTMLElement>('[data-column] img', frame).forEach((image) => {
-        gsap.fromTo(image, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: scroll });
+    const columns = gsap.utils.toArray<HTMLElement>('[data-column]', frame);
+    // How far each column can travel and still fill the window from top to bottom; CSS reads it as --travel.
+    const travel = (column: HTMLElement) => Math.max(column.offsetHeight - frame.clientHeight, 0);
+    const measure = () => columns.forEach((column) => column.style.setProperty('--travel', `${travel(column)}px`));
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(frame);
+    columns.forEach((column) => observer.observe(column));
+
+    if (!CSS.supports('animation-timeline: view()')) {
+      const touch = window.matchMedia('(hover: none)').matches;
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        const [rising, sinking] = columns;
+        const scroll = { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: touch ? 0.4 : true, invalidateOnRefresh: true };
+        gsap.fromTo(rising, { y: 0 }, { y: () => -travel(rising), ease: 'none', force3D: true, scrollTrigger: scroll });
+        gsap.fromTo(sinking, { y: () => -travel(sinking) }, { y: 0, ease: 'none', force3D: true, scrollTrigger: scroll });
+        if (!touch) {
+          gsap.utils.toArray<HTMLElement>('[data-column] img', frame).forEach((image) => {
+            gsap.fromTo(image, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: scroll });
+          });
+        }
       });
-    });
+    }
+
+    return () => observer.disconnect();
   }, { scope: frameRef });
 
   return (
-    <div
-      ref={frameRef}
-      className={`relative grid h-[26rem] grid-cols-2 gap-3 overflow-hidden rounded-[2rem] [mask-image:linear-gradient(to_bottom,transparent,#000_8%,#000_92%,transparent)] sm:h-[34rem] sm:gap-4 lg:h-[40rem] ${className}`}
-    >
+    <div ref={frameRef} className={`about-photos relative grid h-[26rem] grid-cols-2 gap-3 overflow-hidden rounded-[2rem] sm:h-[34rem] sm:gap-4 lg:h-[40rem] ${className}`}>
       {about.photoColumns.map((photos, columnIndex) => (
-        <div key={columnIndex} data-column className="flex flex-col gap-3 self-start will-change-transform sm:gap-4">
+        <div key={columnIndex} data-column={columnIndex === 0 ? 'rise' : 'sink'} className="flex flex-col gap-3 self-start will-change-transform sm:gap-4">
           {photos.map((photo, photoIndex) => (
             <div key={photo.src} className={`overflow-hidden rounded-[1.25rem] bg-ink/5 ${tileShapes[columnIndex][photoIndex % 2]}`}>
               <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" className="h-full w-full scale-110 object-cover" />
@@ -45,6 +61,9 @@ function PhotoColumns({ className = '' }: { className?: string }) {
           ))}
         </div>
       ))}
+      {/* Soft top and bottom edges. Plain gradients on top are far cheaper to draw than masking the moving photos. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-white to-transparent" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-white to-transparent" />
     </div>
   );
 }
