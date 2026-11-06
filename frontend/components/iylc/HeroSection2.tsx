@@ -1,23 +1,62 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import { PillLink, focusRing, pressable } from './ConferenceAtoms2';
 import DrawnWordmark from './DrawnWordmark';
 import { heroImages, heroTaglines, iylc } from './iylc-data';
 import { useDaysUntil } from './useDaysUntil';
 
-// Walks the highlight down the taglines once and rests on the last line; reduced motion goes straight there.
-function useActiveLine(count: number) {
+// Walks the highlight down the taglines and round again, one line every 2.2s. It pauses while the lines are
+// scrolled out of view, while the tab is hidden, and while the pointer rests on them, so it never runs unseen
+// and can be held still. Reduced motion: no cycling; it rests on the last line.
+function useActiveLine(count: number, ref: RefObject<HTMLElement | null>) {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
+    const element = ref.current;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setActive(count - 1);
       return;
     }
-    const timers = Array.from({ length: count - 1 }, (_, index) => window.setTimeout(() => setActive(index + 1), (index + 1) * 2200));
-    return () => timers.forEach((timer) => window.clearTimeout(timer));
-  }, [count]);
+    let timer = 0;
+    let inView = true;
+    let held = false;
+    const schedule = () => {
+      window.clearTimeout(timer);
+      if (inView && !held && !document.hidden) {
+        timer = window.setTimeout(() => {
+          setActive((line) => (line + 1) % count);
+          schedule();
+        }, 2200);
+      }
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      schedule();
+    });
+    const hold = () => {
+      held = true;
+      schedule();
+    };
+    const release = () => {
+      held = false;
+      schedule();
+    };
+    if (element) {
+      observer.observe(element);
+      element.addEventListener('pointerenter', hold);
+      element.addEventListener('pointerleave', release);
+    }
+    document.addEventListener('visibilitychange', schedule);
+    schedule();
+    return () => {
+      window.clearTimeout(timer);
+      observer.disconnect();
+      element?.removeEventListener('pointerenter', hold);
+      element?.removeEventListener('pointerleave', release);
+      document.removeEventListener('visibilitychange', schedule);
+    };
+  }, [count, ref]);
 
   return active;
 }
@@ -28,7 +67,8 @@ function FlameIcon() {
 
 export default function HeroSection2() {
   const days = useDaysUntil(iylc.startsAt);
-  const activeLine = useActiveLine(heroTaglines.length);
+  const taglinesRef = useRef<HTMLDivElement>(null);
+  const activeLine = useActiveLine(heroTaglines.length, taglinesRef);
 
   return (
     <section id="top" data-header-theme="dark" className="relative isolate overflow-hidden bg-ink text-white">
@@ -38,7 +78,7 @@ export default function HeroSection2() {
           Phones read it in the order that matters: promise, wordmark, how to come, photo. */}
       <div data-recede className="container-shell grid grid-cols-1 gap-y-12 mb-6 pb-16 pt-32 sm:gap-y-14 sm:pb-20 sm:pt-36 lg:min-h-[100svh] lg:grid-cols-12 lg:content-between lg:gap-x-8 lg:gap-y-10 lg:pb-16 lg:pt-36">
         <div className="lg:col-span-6 lg:row-start-1 lg:self-center">
-          <div className="space-y-3 font-display text-[clamp(1.6rem,6.5vw,2.25rem)] font-semibold uppercase leading-[1.02] lg:space-y-4 lg:text-[clamp(1.75rem,2.6vw,2.5rem)]">
+          <div ref={taglinesRef} className="space-y-3 font-display text-[clamp(1.6rem,6.5vw,2.25rem)] font-semibold uppercase leading-[1.02] lg:space-y-4 lg:text-[clamp(1.75rem,2.6vw,2.5rem)]">
             {heroTaglines.map((line, index) => <p key={line} className={`transition-colors duration-700 ${index === activeLine ? 'text-cream' : 'text-sky/40'}`}>{line}</p>)}
           </div>
           <div className="mt-10 hidden items-center gap-4 lg:flex">
@@ -59,9 +99,10 @@ export default function HeroSection2() {
         </figure>
 
         <h1 className="order-1 lg:order-none lg:col-span-8 lg:row-start-2 lg:self-end">
-          <span className="block text-sm font-medium text-sky/70 sm:text-base">{iylc.name} {iylc.year}</span>
+          {/* The conference's full name, so "IYLC" is never left unexplained: as prominent as the theme beneath it. */}
+          <span className="block max-w-[22ch] text-balance font-display text-[clamp(1.6rem,6.5vw,2.75rem)] font-bold uppercase leading-[.95] tracking-[0.005em] text-coral">{iylc.name} {iylc.year}</span>
           <span className="sr-only">{iylc.theme}</span>
-          <span className="mt-4 block text-[31vw] text-cream lg:text-[clamp(5.5rem,17vw,16rem)]"><DrawnWordmark /></span>
+          <span className="mt-4 block text-[31vw] text-cream lg:mt-5 lg:text-[clamp(5.5rem,17vw,16rem)]"><DrawnWordmark /></span>
         </h1>
 
         <div className="order-2 lg:order-none lg:col-span-4 lg:col-start-9 lg:row-start-2 lg:self-end lg:pb-2">
