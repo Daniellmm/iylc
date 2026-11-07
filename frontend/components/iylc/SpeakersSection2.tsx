@@ -11,7 +11,7 @@ export default function SpeakersSection2() {
   useGSAP(() => {
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      // Colour returns as the portrait reaches the middle of the screen: a quiet nod to the theme, Revival.
+      // Colour returns as the portrait reaches the middle of the screen: a quiet nod to the theme, Revivals.
       gsap.fromTo('[data-mono]', { opacity: 1 }, {
         opacity: 0,
         ease: 'none',

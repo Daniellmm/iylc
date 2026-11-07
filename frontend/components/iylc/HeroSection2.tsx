@@ -102,7 +102,7 @@ export default function HeroSection2() {
           {/* The conference's full name, so "IYLC" is never left unexplained: as prominent as the theme beneath it. */}
           <span className="block max-w-[82ch] text-balance font-display  text-[35px] font-bold uppercase leading-[.95] tracking-[0.005em] text-coral">{iylc.name} {iylc.year}</span>
           <span className="sr-only">{iylc.theme}</span>
-          <span className="mt-4 block text-[31vw] text-cream lg:mt-5 lg:text-[clamp(5.5rem,17vw,16rem)]"><DrawnWordmark /></span>
+          <span className="mt-4 block text-[27vw] text-cream lg:mt-5 lg:text-[clamp(4.8rem,14.8vw,13.9rem)]"><DrawnWordmark /></span>
         </h1>
 
         <div className="order-2 lg:order-none lg:col-span-4 lg:col-start-9 lg:row-start-2 lg:self-end lg:pb-2">

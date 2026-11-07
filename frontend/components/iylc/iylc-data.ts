@@ -4,7 +4,7 @@ const endTimeLabel = '8:30 PM';
 export const iylc = {
   name: 'International Young Leaders Conference',
   year: 2027,
-  theme: 'Revival',
+  theme: 'Revivals',
   startsAt: '2027-01-23T16:00:00+01:00',
   endsAt: '2027-01-23T20:30:00+01:00',
   dateLabel: 'Saturday 23 January 2027',
@@ -75,16 +75,16 @@ export const speakers = {
 };
 
 export const merch = {
-  title: 'The Revival collection',
+  title: 'The Revivals collection',
   note: 'Pay online, collect at the venue.',
   pickup: 'Pay online, then collect your order at the venue on 23 January.',
   // The first item takes the tall feature tile, so it must be the portrait photo.
   items: [
-    { name: 'Hoodie', price: 15000, image: '/images/merch/iylc/hoodie.webp', alt: 'Black Revival hoodie, front and back', description: 'The Revival hoodie in black, printed front and back.' },
-    { name: 'Washed Roundneck Tee', price: 12000, image: '/images/merch/iylc/washed-tee.webp', alt: 'Acid-washed black Revival tee, front and back', description: 'An acid-washed black roundneck tee with the Revival print front and back.' },
-    { name: 'Polo T-shirt', price: 11000, image: '/images/merch/iylc/polo.webp', alt: 'Navy Revival polo shirt, front and back', description: 'A navy polo with white trim and the Revival print front and back.' },
-    { name: 'Baseball Jacket', price: 15000, image: '/images/merch/iylc/baseball-jacket.webp', alt: 'Cream Revival baseball jacket, front and back', description: 'A cream button-up baseball jacket with navy trim and the Revival print.' },
-    { name: 'Regular Roundneck Tee', price: 8000, image: '/images/merch/iylc/regular-tee.webp', alt: 'Black Revival tee, front and back', description: 'A black roundneck tee with the Revival print front and back.' },
+    { name: 'Hoodie', price: 15000, image: '/images/merch/iylc/hoodie.webp', alt: 'Black Revivals hoodie, front and back', description: 'The Revivals hoodie in black, printed front and back.' },
+    { name: 'Washed Roundneck Tee', price: 12000, image: '/images/merch/iylc/washed-tee.webp', alt: 'Acid-washed black Revivals tee, front and back', description: 'An acid-washed black roundneck tee with the Revivals print front and back.' },
+    { name: 'Polo T-shirt', price: 11000, image: '/images/merch/iylc/polo.webp', alt: 'Navy Revivals polo shirt, front and back', description: 'A navy polo with white trim and the Revivals print front and back.' },
+    { name: 'Baseball Jacket', price: 15000, image: '/images/merch/iylc/baseball-jacket.webp', alt: 'Cream Revivals baseball jacket, front and back', description: 'A cream button-up baseball jacket with navy trim and the Revivals print.' },
+    { name: 'Regular Roundneck Tee', price: 8000, image: '/images/merch/iylc/regular-tee.webp', alt: 'Black Revivals tee, front and back', description: 'A black roundneck tee with the Revivals print front and back.' },
   ],
   // No photo yet, and the price is a range until the cap options are confirmed.
   cap: { name: 'Face Cap', priceLabel: '₦3,000 – ₦7,000' },
@@ -150,7 +150,7 @@ export const involved = {
 };
 
 export const seat = {
-  title: 'Save your place at Revival',
+  title: 'Save your place at Revivals',
   // Kept as separate sentences so a line never breaks inside "life-changing".
   text: ['Seats fill up fast every year.', "Don't miss this life-changing encounter."],
   action: 'Register free',

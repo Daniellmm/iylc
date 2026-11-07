@@ -87,7 +87,7 @@ export default function CartPage2() {
               {lines.length === 0 ? (
                 <div className="rounded-[2rem] border border-dashed border-ink/20 px-6 py-16 text-center">
                   <p className="font-display text-3xl font-bold uppercase">Your cart is empty</p>
-                  <p className="mx-auto mt-3 max-w-xs text-base leading-7 text-ink/60">Everything from the Revival collection is in the shop.</p>
+                  <p className="mx-auto mt-3 max-w-xs text-base leading-7 text-ink/60">Everything from the Revivals collection is in the shop.</p>
                   <Link href="/shop" className={`mt-7 inline-flex items-center gap-3 rounded-full bg-coral py-1.5 pl-5 pr-1.5 text-sm font-semibold text-white [@media(hover:hover)]:hover:bg-[#b9382d] ${pressable} ${focusRing}`}>
                     See the collection
                     <PillArrow />

@@ -2,7 +2,7 @@
 //
 // Usage (opentype.js is only needed while generating, so it isn't a project dependency):
 //   mkdir -p /tmp/wordmark && cd /tmp/wordmark && npm i opentype.js@1.3.4
-//   node <repo>/frontend/scripts/build-wordmark.mjs BarlowCondensed-ExtraBold.ttf REVIVAL > <repo>/frontend/components/iylc/wordmark-glyphs.ts
+//   node <repo>/frontend/scripts/build-wordmark.mjs BarlowCondensed-ExtraBold.ttf REVIVALS > <repo>/frontend/components/iylc/wordmark-glyphs.ts
 // Run it from the folder where opentype.js is installed. The font is Barlow Condensed ExtraBold from
 // https://github.com/google/fonts/tree/main/ofl/barlowcondensed (SIL Open Font License).
 //
@@ -13,7 +13,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(`${process.cwd()}/`);
 const opentype = require('opentype.js');
 
-const [fontPath, text = 'REVIVAL'] = process.argv.slice(2);
+const [fontPath, text = 'REVIVALS'] = process.argv.slice(2);
 if (!fontPath) {
   console.error('Usage: node build-wordmark.mjs <font.ttf> <TEXT>');
   process.exit(1);
@@ -24,8 +24,8 @@ const unitsPerEm = font.unitsPerEm;
 const tracking = -0.02 * unitsPerEm; // matches tracking-[-0.02em] on the old HTML wordmark
 // Where on its outline each letter starts (0–1) and whether it runs backwards. Varied on purpose.
 // Where each letter starts tracing, as a spot in its own box (x, y from the top-left, 0–1), and whether it
-// runs backwards. For REVIVAL: R from the foot of its leg, E from its middle arm, V from its point, I from
-// the bottom-left, the second V from the top-right, A from its apex, L from the end of its foot.
+// runs backwards. For REVIVALS: R from the foot of its leg, E from its middle arm, V from its point, I from
+// the bottom-left, the second V from the top-right, A from its apex, L from the end of its foot, S from its left side.
 const starts = [[[1, 1], false], [[1, 0.5], true], [[0.5, 1], false], [[0, 1], true], [[1, 0], true], [[0.5, 0], false], [[1, 1], true], [[0, 0.5], false], [[0.5, 0.5], true]];
 
 const round = (value) => Math.round(value * 10) / 10;

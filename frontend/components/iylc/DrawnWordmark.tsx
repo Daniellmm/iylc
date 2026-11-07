@@ -12,6 +12,7 @@ const timing = [
   { delay: 0.35, duration: 1.45 },
   { delay: 0.15, duration: 1.4 },
   { delay: 0.6, duration: 1.15 },
+  { delay: 0.4, duration: 1.3 },
 ];
 
 // Waits for the page to settle before drawing. Tracing a line is redrawn on the main thread every frame, so
