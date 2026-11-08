@@ -3,7 +3,7 @@
 import { useRef } from 'react';
 import { PillLink } from './ConferenceAtoms2';
 import { gsap, useGSAP } from './motion';
-import { speakers } from './iylc-data';
+import { portal, speakers } from './iylc-data';
 
 export default function SpeakersSection2() {
   const portraitRef = useRef<HTMLDivElement>(null);
@@ -54,7 +54,7 @@ export default function SpeakersSection2() {
           <div className="lg:col-span-8">
             <h3 className="font-display text-[clamp(2.25rem,4.5vw,4rem)] font-bold uppercase leading-[.9] tracking-[-0.01em]">{guests.title}</h3>
             <p className="mt-5 max-w-lg text-base leading-7 text-white/70">{guests.text}</p>
-            <PillLink href="#register" className="mt-8">Register free</PillLink>
+            <PillLink href={portal.register} className="mt-8">Register free</PillLink>
           </div>
         </div>
       </div>

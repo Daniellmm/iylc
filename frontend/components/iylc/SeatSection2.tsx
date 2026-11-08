@@ -3,7 +3,7 @@
 import { Fragment, useRef } from 'react';
 import { PillLink } from './ConferenceAtoms2';
 import { gsap, useGSAP } from './motion';
-import { iylc, seat } from './iylc-data';
+import { iylc, portal, seat } from './iylc-data';
 import { useDaysUntil } from './useDaysUntil';
 
 // The delegate pass: a familiar picture of "you're in", built from the same event data as the rest of the page.
@@ -87,7 +87,7 @@ export default function SeatSection2() {
         </div>
 
         <div className="lg:col-span-5 lg:row-start-2 lg:self-start">
-          <PillLink href="#register">{seat.action}</PillLink>
+          <PillLink href={portal.register}>{seat.action}</PillLink>
           {/* A bulleted column on phones; one line with dots between on wider screens. */}
           <ul className="mt-6 flex flex-col gap-1.5 text-sm text-white/70 sm:flex-row sm:flex-wrap sm:gap-x-3">
             {seat.facts.map((fact, index) => (

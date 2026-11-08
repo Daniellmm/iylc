@@ -15,9 +15,6 @@ const config: Config = {
         sans: ['var(--font-inter)', 'Arial', 'sans-serif'],
         display: ['var(--font-display)', 'Impact', 'sans-serif'],
       },
-      boxShadow: {
-        soft: '0 20px 70px rgba(7, 29, 54, 0.12)',
-      },
     },
   },
   plugins: [],

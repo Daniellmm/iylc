@@ -10,7 +10,6 @@ import GallerySection2 from './iylc/GallerySection2';
 import InvolvedSection2 from './iylc/InvolvedSection2';
 import SeatSection2 from './iylc/SeatSection2';
 import Footer2 from './iylc/Footer2';
-import RegistrationModal2 from './iylc/RegistrationModal2';
 import SmoothScroll from './iylc/SmoothScroll';
 
 export default function ConferencePage() {
@@ -18,7 +17,6 @@ export default function ConferencePage() {
     // overflow-x-clip (not overflow-hidden) so the sticky hero inside SheetStack still works.
     <main className="overflow-x-clip">
       <SmoothScroll />
-      <RegistrationModal2 />
       <Header2 />
       <SheetStack>
         <HeroSection2 />

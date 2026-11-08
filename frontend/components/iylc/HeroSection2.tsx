@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { PillLink, focusRing, pressable } from './ConferenceAtoms2';
 import DrawnWordmark from './DrawnWordmark';
-import { heroImages, heroTaglines, iylc } from './iylc-data';
+import { heroImages, heroTaglines, iylc, portal } from './iylc-data';
 import { useDaysUntil } from './useDaysUntil';
 
 // Walks the highlight down the taglines and round again, one line every 2.2s. It pauses while the lines are
@@ -109,7 +109,7 @@ export default function HeroSection2() {
           <p className="font-semibold text-white">{iylc.dateLabel}, {iylc.timeLabel}</p>
           <p className="mt-1 text-sm leading-6 text-sky/65">{iylc.venue}<br />{iylc.venueArea}</p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <PillLink href="#register" className="justify-between sm:justify-start">Register free</PillLink>
+            <PillLink href={portal.register} className="justify-between sm:justify-start">Register free</PillLink>
             <a href="#schedule" className={`inline-flex items-center justify-center rounded-full border border-white/20 px-6 py-3.5 text-sm font-semibold text-white/85 [@media(hover:hover)]:hover:border-white/40 [@media(hover:hover)]:hover:text-white ${pressable} ${focusRing}`}>See the schedule</a>
           </div>
         </div>

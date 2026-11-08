@@ -3,7 +3,7 @@
 import { useRef } from 'react';
 import { PillLink } from './ConferenceAtoms2';
 import { gsap, useGSAP } from './motion';
-import { audience } from './iylc-data';
+import { audience, portal } from './iylc-data';
 
 export default function AudienceSection2() {
   const listRef = useRef<HTMLUListElement>(null);
@@ -28,7 +28,7 @@ export default function AudienceSection2() {
           <div className="lg:sticky lg:top-32">
             <h2 className="font-display text-[clamp(3rem,6vw,5.5rem)] font-bold uppercase leading-[.88] tracking-[-0.015em]">Who should attend</h2>
             <p className="mt-6 max-w-xs text-balance text-base leading-7 text-white/65">{audience.intro}</p>
-            <PillLink href="#register" className="mt-8">Register free</PillLink>
+            <PillLink href={portal.register} className="mt-8">Register free</PillLink>
           </div>
         </div>
 

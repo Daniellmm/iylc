@@ -66,10 +66,7 @@ const rows: ContactRow[] = [
   },
 ];
 
-// On pages other than home (the shop), section links lead back to the home page. #register stays as it is:
-// it opens the registration pop-up wherever that's on the page.
-export default function Footer2({ page = 'home' }: { page?: 'home' | 'shop' }) {
-  const linkFor = (href: string) => (page !== 'home' && href.startsWith('#') && href !== '#register' ? `/${href}` : href);
+export default function Footer2() {
   const footerRef = useRef<HTMLElement>(null);
   // Sticky behind the section above, so that section lifts off it: the mirror of the opening, where About slides over the hero.
   // Only when the whole footer fits on screen (a taller one would hide its top for good) and motion is welcome.
@@ -149,7 +146,7 @@ export default function Footer2({ page = 'home' }: { page?: 'home' | 'shop' }) {
           <ul className="grid grid-cols-2 gap-x-6 text-sm font-medium sm:flex sm:flex-wrap sm:gap-x-6 sm:gap-y-1">
             {footer.links.map((link) => (
               <li key={link.href}>
-                <a href={linkFor(link.href)} className={`inline-block rounded-md py-3 transition-colors sm:py-1 [@media(hover:hover)]:hover:text-coral ${focusRing}`}>{link.label}</a>
+                <a href={link.href} className={`inline-block rounded-md py-3 transition-colors sm:py-1 [@media(hover:hover)]:hover:text-coral ${focusRing}`}>{link.label}</a>
               </li>
             ))}
           </ul>

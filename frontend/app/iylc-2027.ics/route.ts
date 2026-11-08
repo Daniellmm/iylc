@@ -1,5 +1,5 @@
 import { eventLocation, eventTitle, toUtcStamp } from '../../components/iylc/calendar';
-import { iylc } from '../../components/iylc/iylc-data';
+import { iylc, portal } from '../../components/iylc/iylc-data';
 
 // The "Add to calendar" file, built from the same data the page shows so the two never disagree.
 const escapeText = (value: string) => value.replace(/[\\;,]/g, (character) => `\\${character}`);
@@ -20,7 +20,7 @@ export function GET(request: Request) {
     `DTEND:${toUtcStamp(iylc.endsAt)}`,
     `SUMMARY:${escapeText(eventTitle)}`,
     `LOCATION:${escapeText(eventLocation)}`,
-    `DESCRIPTION:${escapeText(`Register free at ${siteUrl}/#register`)}`,
+    `DESCRIPTION:${escapeText(`Register free at ${portal.register}`)}`,
     `URL:${siteUrl}/`,
     'END:VEVENT',
     'END:VCALENDAR',

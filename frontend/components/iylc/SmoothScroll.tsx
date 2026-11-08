@@ -25,7 +25,7 @@ export default function SmoothScroll() {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
-    // Pause while a pop-up has locked the page (the partner form locks <html>, registration locks <body>).
+    // Pause while a pop-up has locked the page (the partner form locks <html>).
     const syncLock = () => {
       const locked = [document.documentElement, document.body].some((element) => element.style.overflow === 'hidden');
       if (locked) lenis.stop();
@@ -35,13 +35,12 @@ export default function SmoothScroll() {
     lockObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
     lockObserver.observe(document.body, { attributes: true, attributeFilter: ['style'] });
 
-    // In-page links glide to their section instead of jumping. #register opens the registration pop-up and
-    // #top has its own handler (scrollToTop), so both are left alone.
+    // In-page links glide to their section instead of jumping. #top has its own handler (scrollToTop).
     const glideToSection = (event: MouseEvent) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
       const hash = link?.getAttribute('href');
-      if (!hash || hash === '#' || hash === '#register' || hash === '#top') return;
+      if (!hash || hash === '#' || hash === '#top') return;
       const target = document.getElementById(decodeURIComponent(hash.slice(1)));
       if (!target) return;
       event.preventDefault();

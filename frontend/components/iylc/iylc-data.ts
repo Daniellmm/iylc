@@ -19,6 +19,12 @@ export const iylc = {
   audience: 'One evening for young ministers, campus and community leaders, professionals and builders who want their faith to shape how they lead.',
 };
 
+// Registration and the shop are run on the Men of Issachar Vision portal: every Register and Shop link goes there.
+export const portal = {
+  register: 'https://miv-reg-portal.vercel.app/events/iylc#register',
+  shop: 'https://miv-reg-portal.vercel.app/shop',
+};
+
 export const heroTaglines = ['An evening to be revived', 'An evening to be set on fire', 'An evening to be sent'];
 
 export const about = {
@@ -90,32 +96,6 @@ export const merch = {
   cap: { name: 'Face Cap', priceLabel: '₦3,000 – ₦7,000' },
 };
 
-// The registration pop-up (components/iylc/RegistrationModal2.tsx).
-export const registration = {
-  // The backend's three roles. The label is what people see.
-  roles: [
-    { value: 'Delegate', label: 'Delegate' },
-    { value: 'Minister', label: 'Minister' },
-    { value: 'International delegate', label: 'From outside Nigeria' },
-  ],
-  // IYLC 2027 is one evening, in person only, with no accommodation, so these are sent for everyone.
-  // The backend still requires a mode and at least one day (its allowed days include 'Sat 23').
-  attendance: { mode: 'Onsite in Ibadan', days: ['Sat 23'], needsAccommodation: false },
-};
-
-// The shop pages (/shop, a product, the cart and the pickup pass after payment).
-export const shop = {
-  sizeNote: 'Choose your size when you collect.',
-  // How buying works, start to finish.
-  steps: [
-    { title: 'Add to cart', text: 'Pick what you want. No account needed to browse.' },
-    { title: 'Pay with Paystack', text: 'Confirm your email with a 6-digit code, then pay securely.' },
-    { title: 'Collect on 23 January', text: 'Show your pickup code at the merch stand at the venue and choose your size.' },
-  ],
-  checkoutNote: "You'll confirm your email with a 6-digit code before paying. Payment is handled securely by Paystack.",
-  pickupNote: 'Show this at the merch stand at the venue on 23 January.',
-};
-
 export const gallery = {
   title: 'Moments from past gatherings',
   // Add IYLC photos here as they arrive; width and height keep each tile in the photo's own shape.
@@ -154,8 +134,9 @@ export const seat = {
   // Kept as separate sentences so a line never breaks inside "life-changing".
   text: ['Seats fill up fast every year.', "Don't miss this life-changing encounter."],
   action: 'Register free',
-  facts: ['Free', 'Takes a few minutes', 'No password, just a code by email'],
-  returning: 'Already registered? Use the same email to see your pass.',
+  facts: ['Free', 'Takes a few minutes'],
+  // Registration happens on another site, so say so before people land there.
+  returning: "You'll register on the Men of Issachar Vision portal.",
 };
 
 export const contact = {
@@ -175,8 +156,8 @@ export const footer = {
     { label: 'Schedule', href: '#schedule' },
     { label: 'Gallery', href: '#gallery' },
     { label: 'Get involved', href: '#get-involved' },
-    { label: 'Register', href: '#register' },
-    { label: 'Shop', href: '/shop' },
+    { label: 'Register', href: portal.register },
+    { label: 'Shop', href: portal.shop },
   ],
 };
 

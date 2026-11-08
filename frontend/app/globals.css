@@ -31,12 +31,6 @@ textarea {
 
 @layer components {
   .container-shell { @apply mx-auto w-[min(100%-2rem,1180px)]; }
-  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.18em] leading-5 text-coral; }
-  .type-body-muted { @apply text-sm leading-6; }
-  .form-label { @apply text-xs font-bold uppercase tracking-[0.12em] leading-5 text-ink/60; }
-  .form-control { @apply mt-2 w-full rounded-lg border-2 border-ink/15 bg-white px-4 py-3 text-base leading-6 outline-none focus:border-[#1469a9]; }
-  .page-title { @apply font-display text-5xl uppercase leading-[0.82] sm:text-6xl; }
-  .card { @apply rounded-[1.6rem] border border-ink/10 bg-white shadow-soft; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -84,14 +78,6 @@ textarea {
 
 @keyframes wordmark-show {
   to { opacity: 1; }
-}
-
-
-/* The cart count's little pop when something is added (components/iylc/shop/CartButton.tsx). */
-@keyframes cart-bump {
-  0% { transform: scale(1); }
-  40% { transform: scale(1.35); }
-  100% { transform: scale(1); }
 }
 
 /* About photo columns (components/iylc/AboutSection2.tsx). Where supported, scroll-driven animations move the
