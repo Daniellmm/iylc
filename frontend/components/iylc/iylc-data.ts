@@ -21,8 +21,8 @@ export const iylc = {
 
 // Registration and the shop are run on the Men of Issachar Vision portal: every Register and Shop link goes there.
 export const portal = {
-  register: 'https://miv-reg-portal.vercel.app/events/iylc#register',
-  shop: 'https://miv-reg-portal.vercel.app/shop',
+  register: 'https://conference.menofissacharvision.com/events/iylc#register',
+  shop: 'https://conference.menofissacharvision.com/shop',
 };
 
 export const heroTaglines = ['An evening to be revived', 'An evening to be set on fire', 'An evening to be sent'];
